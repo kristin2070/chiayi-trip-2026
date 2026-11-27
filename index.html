@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026/11/28–29 嘉義｜里山喵居 20 年好友生日之旅</title>
+  <style>
+    :root {
+      --bg-pink: #ffeaf2;
+      --bg-mint: #e3fbf4;
+      --bg-lemon: #fff9db;
+      --card: #ffffff;
+      --primary: #ff5c8a;        /* 馬卡龍草莓粉（主色） */
+      --primary-light: #ffe5ee;
+      --secondary: #12b896;      /* 馬卡龍薄荷綠（對比色） */
+      --secondary-light: #dff9f2;
+      --accent-purple: #845ef7;  /* 馬卡龍薰衣草紫（點綴對比） */
+      --accent-yellow: #ffd43b;  /* 馬卡龍檸檬黃 */
+      --text: #2d2638;
+      --muted: #6c6278;
+      --border: #f3d9e4;
+      --shadow: 0 8px 24px rgba(132, 94, 247, 0.10);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: linear-gradient(135deg, var(--bg-pink) 0%, var(--bg-lemon) 50%, var(--bg-mint) 100%);
+      background-attachment: fixed;
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+    .hero {
+      background: linear-gradient(135deg, #ff6b95 0%, #ff9770 55%, #ffd670 100%);
+      color: #fff;
+      border-radius: 24px;
+      padding: 30px 24px;
+      box-shadow: 0 10px 28px rgba(255, 92, 138, 0.28);
+      text-align: center;
+      margin-bottom: 22px;
+      text-shadow: 0 1px 4px rgba(120, 30, 60, 0.18);
+    }
+    .hero .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(4px);
+      padding: 5px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      letter-spacing: 0.5px;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 1.6rem;
+      line-height: 1.35;
+    }
+    .hero p {
+      margin: 0;
+      opacity: 0.96;
+      font-size: 0.96rem;
+      font-weight: 500;
+    }
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .info-card {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1.5px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 16px;
+      padding: 14px 16px;
+      box-shadow: 0 4px 14px rgba(45, 38, 56, 0.05);
+    }
+    .info-card:nth-child(2) {
+      border-top-color: var(--secondary);
+    }
+    .info-card:nth-child(3) {
+      border-top-color: var(--accent-purple);
+    }
+    .info-card .label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .info-card .value {
+      font-size: 0.98rem;
+      font-weight: 800;
+    }
+    .info-card a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+    .info-card a:hover {
+      text-decoration: underline;
+    }
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.18rem;
+      font-weight: 800;
+      margin: 28px 0 12px;
+      color: var(--text);
+    }
+    .day-badge {
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.8rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      box-shadow: 0 3px 10px rgba(255, 92, 138, 0.28);
+    }
+    .day-badge.day2 {
+      background: var(--secondary);
+      box-shadow: 0 3px 10px rgba(18, 184, 150, 0.28);
+    }
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .step {
+      background: rgba(255, 255, 255, 0.94);
+      border: 1.5px solid #f7dce6;
+      border-left: 6px solid var(--primary);
+      border-radius: 16px;
+      padding: 14px 16px;
+      box-shadow: 0 4px 14px rgba(45, 38, 56, 0.05);
+    }
+    .step.day2 {
+      border-color: #cef3e9;
+      border-left-color: var(--secondary);
+    }
+    .step.highlight {
+      background: linear-gradient(135deg, #fff9db 0%, #fff0f6 100%);
+      border-color: #ffd43b;
+      border-left-color: var(--accent-purple);
+    }
+    .step-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .time {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #d6336c;
+      background: var(--primary-light);
+      padding: 3px 11px;
+      border-radius: 999px;
+    }
+    .step.highlight .time {
+      color: #6741d9;
+      background: #ede9fe;
+    }
+    .step.day2 .time {
+      color: #099268;
+      background: var(--secondary-light);
+    }
+    .step-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+    .step-desc {
+      font-size: 0.92rem;
+      color: #463f52;
+      margin: 0;
+    }
+    .step-desc ul {
+      margin: 6px 0 0;
+      padding-left: 18px;
+    }
+    .step-desc li {
+      margin-bottom: 3px;
+    }
+    .menu-box {
+      background: rgba(255, 255, 255, 0.85);
+      border: 2px dashed var(--accent-purple);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-top: 8px;
+    }
+    .menu-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .tag {
+      background: var(--primary-light);
+      color: #c2255c;
+      font-weight: 700;
+      font-size: 0.86rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .tag:nth-child(2) { background: var(--secondary-light); color: #087f5b; }
+    .tag:nth-child(3) { background: #ede9fe; color: #5f3dc4; }
+    .tag:nth-child(4) { background: #fff3bf; color: #b86e00; }
+    .tag:nth-child(5) { background: #e7f5ff; color: #1864ab; }
+    .note-card {
+      background: rgba(255, 255, 255, 0.94);
+      border: 2px solid #d0ebff;
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-top: 18px;
+      box-shadow: 0 4px 14px rgba(45, 38, 56, 0.05);
+    }
+    .note-card h3 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+      color: #1971c2;
+    }
+    .note-card ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.92rem;
+    }
+    .note-card li {
+      margin-bottom: 5px;
+    }
+    .footer {
+      text-align: center;
+      margin-top: 32px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .map-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      color: #099268;
+      background: #dff9f2;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-decoration: none;
+      margin-left: 4px;
+      vertical-align: baseline;
+    }
+    .map-link:hover {
+      background: #c3fae8;
+      text-decoration: none;
+    }
+    @media print {
+      body { background: #fff; }
+      .hero { box-shadow: none; }
+      .step, .info-card, .note-card { box-shadow: none; break-inside: avoid; }
+      #orange-buddy-wrap { display: none !important; }
+    }
+
+    /* ---- 懸浮互動小歐老師 ---- */
+    .container { padding-bottom: 120px; }
+    .step.flash {
+      box-shadow: 0 0 0 4px rgba(255, 92, 138, 0.35);
+      transition: box-shadow 0.3s ease;
+    }
+    #orange-buddy-wrap {
+      position: fixed;
+      right: 14px;
+      bottom: 14px;
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      pointer-events: none;
+    }
+    #buddy-panel {
+      pointer-events: auto;
+      width: min(310px, calc(100vw - 28px));
+      background: rgba(255, 255, 255, 0.97);
+      border: 2px solid #ffd43b;
+      border-radius: 20px;
+      padding: 14px;
+      box-shadow: 0 12px 32px rgba(45, 38, 56, 0.18);
+      display: none;
+      animation: popUp 0.22s ease-out;
+    }
+    #buddy-panel.open,
+    #buddy-toggle:checked ~ #buddy-panel { display: block; }
+    @keyframes popUp {
+      from { opacity: 0; transform: translateY(10px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .buddy-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: #d6336c;
+    }
+    .buddy-close {
+      border: 0;
+      background: #ffe5ee;
+      color: #c2255c;
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: manipulation;
+    }
+    #buddy-reply {
+      background: #fff9db;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+      color: #3a2e28;
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+    .buddy-faqs {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 8px;
+      max-height: 230px;
+      overflow-y: auto;
+    }
+    .buddy-faq {
+      border-radius: 12px;
+      background: #ffe5ee;
+      color: #9e1c4a;
+      font-size: 0.82rem;
+      overflow: hidden;
+    }
+    .buddy-faq:nth-child(2) { background: #dff9f2; color: #087f5b; }
+    .buddy-faq:nth-child(3) { background: #ede9fe; color: #5f3dc4; }
+    .buddy-faq:nth-child(4) { background: #fff3bf; color: #9c5b00; }
+    .buddy-faq:nth-child(5) { background: #e7f5ff; color: #1864ab; }
+    .buddy-faq summary {
+      list-style: none;
+      padding: 7px 11px;
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .buddy-faq summary::-webkit-details-marker { display: none; }
+    .buddy-faq-ans {
+      background: rgba(255, 255, 255, 0.88);
+      color: #3a2e28;
+      padding: 7px 11px;
+      font-size: 0.8rem;
+      line-height: 1.45;
+      border-top: 1px solid rgba(0, 0, 0, 0.06);
+    }
+    .buddy-input-row {
+      display: none;
+      gap: 6px;
+    }
+    .buddy-input-row.js-ready {
+      display: flex;
+    }
+    .buddy-input-row input {
+      flex: 1;
+      border: 1.5px solid #f3d9e4;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.84rem;
+      outline: none;
+    }
+    .buddy-input-row input:focus { border-color: #ff5c8a; }
+    .buddy-input-row button {
+      border: 0;
+      background: #ff5c8a;
+      color: #fff;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    #buddy-trigger {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      position: relative;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .buddy-hint {
+      pointer-events: none;
+      background: #fff;
+      border: 2px solid #ff5c8a;
+      color: #d6336c;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(255, 92, 138, 0.22);
+      white-space: nowrap;
+    }
+    #buddy-svg {
+      pointer-events: none;
+      width: 92px;
+      height: 130px;
+      filter: drop-shadow(0 6px 12px rgba(45, 38, 56, 0.2));
+      transition: transform 0.2s ease;
+    }
+    .buddy-ios-tip {
+      margin-top: 8px;
+      font-size: 0.75rem;
+      color: #6c6278;
+      background: #f8f0fc;
+      padding: 6px 10px;
+      border-radius: 10px;
+      line-height: 1.4;
+    }
+    #buddy-trigger:hover #buddy-svg { transform: translateY(-4px) scale(1.04); }
+    @keyframes webBob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+    @keyframes webWiggle { 0%,100% { transform: rotate(-4deg); } 50% { transform: rotate(6deg); } }
+    @keyframes webBlink { 0%,92%,100% { transform: scaleY(1); } 96% { transform: scaleY(0.1); } }
+    #buddy-svg [data-part="bob"] { animation: webBob 2.6s ease-in-out infinite; transform-origin: 120px 320px; }
+    #buddy-svg [data-part="tuft"] { animation: webWiggle 2.2s ease-in-out infinite; transform-origin: 120px 50px; }
+    #buddy-svg [data-part="blink"] { animation: webBlink 3.8s ease-in-out infinite; transform-origin: 0 0; }
+    #buddy-svg.is-happy [data-when="normal"],
+    #buddy-svg.is-happy [data-part="blink"] { display: none; }
+    #buddy-svg:not(.is-happy) [data-when="happy"] { display: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <div class="badge">🎂 20 年好友年度盛會・8 大 6 小親子歡聚</div>
+      <h1>嘉義兩天一夜生日小旅行</h1>
+      <p>2026 / 11 / 28（六）— 11 / 29（日）｜里山喵居包棟同樂</p>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="label">🏠 入住包棟民宿</div>
+        <div class="value">
+          <a href="https://share.google/DuYFzmIewbzB709JW" target="_blank" rel="noopener">里山喵居 Satoyama Cat Inn</a>
+        </div>
+        <div style="font-size: 0.82rem; color: var(--muted); margin-top: 4px;">
+          嘉義縣中埔鄉義仁村樹頭埔 1 之 123 號
+          <a class="map-link" href="https://www.google.com/maps/dir/?api=1&destination=%E9%87%8C%E5%B1%B1%E5%96%B5%E5%B1%85+%E5%98%89%E7%BE%A9%E7%B8%A3%E4%B8%AD%E5%9F%94%E9%84%89%E7%BE%A9%E4%BB%81%E6%9D%91%E6%A8%B9%E9%A0%AD%E5%9F%941%E4%B9%8B123%E8%99%9F" target="_blank" rel="noopener">📍 導航</a>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="label">👨‍👩‍👧‍👦 參與陣容與交通</div>
+        <div class="value">8 位大人 ＋ 6 位小朋友（共 14 人）</div>
+        <div style="font-size: 0.82rem; color: var(--muted); margin-top: 2px;">
+          自行開車共乘｜週六 09:00–09:30 出發
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="label">🎮 民宿包棟設施</div>
+        <div class="value">KTV・電動麻將・120 吋投影</div>
+        <div style="font-size: 0.82rem; color: var(--muted); margin-top: 2px;">
+          電烤盤・電火鍋・洗碗機・按摩椅・露天浴池
+        </div>
+      </div>
+    </div>
+
+    <!-- DAY 1 -->
+    <div class="section-title">
+      <span class="day-badge">DAY 1</span>
+      <span>11/28（六）昆蟲館探險 ➔ 市區買午餐 ➔ 民宿放空慶生夜</span>
+    </div>
+
+    <div class="timeline">
+      <div class="step">
+        <div class="step-header">
+          <span class="time">09:00 – 09:30</span>
+          <span class="step-title">🚗 各車出發，前往嘉義！</span>
+        </div>
+        <p class="step-desc">
+          各車群組報平安與分享即時位置，車上備好小朋友零食、水壺與安撫小物，直奔第一站！
+        </p>
+      </div>
+
+      <div class="step">
+        <div class="step-header">
+          <span class="time">11:00 – 12:30</span>
+          <span class="step-title">🦋 第一站：新嘉大昆蟲館</span>
+        </div>
+        <div class="step-desc">
+          <ul>
+            <li><strong>地址</strong>：嘉義市東區學府路 300 號（停嘉義大學「第五停車場」）<a class="map-link" href="https://www.google.com/maps/dir/?api=1&destination=%E6%96%B0%E5%98%89%E5%A4%A7%E6%98%86%E8%9F%B2%E9%A4%A8+%E5%98%89%E7%BE%A9%E5%B8%82%E6%9D%B1%E5%8D%80%E5%AD%B8%E5%BA%9C%E8%B7%AF300%E8%99%9F" target="_blank" rel="noopener">📍 導航</a></li>
+            <li><strong>票價</strong>：全票 $180、優待票 $100–$120（3–7 歲／學生）、<strong>未滿 3 歲免費</strong>（記得帶健保卡）</li>
+            <li><strong>亮點</strong>：超美旋轉彩蝶柱、蝴蝶溫室球、水生昆蟲區，拍下第一張團體大合照！</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-header">
+          <span class="time">12:30 – 14:30</span>
+          <span class="step-title">🍜 第二站：買「黃記涼麵涼圓」＆ 晚餐食材補給</span>
+        </div>
+        <div class="step-desc">
+          <ul>
+            <li><strong>必買午餐</strong>：<strong>黃記涼麵涼圓</strong>（嘉義市東區興中街 6 號｜09:00–18:00｜05-224-0620）<a class="map-link" href="https://www.google.com/maps/dir/?api=1&destination=%E9%BB%83%E8%A8%98%E6%B6%BC%E9%BA%B5%E6%B6%BC%E5%9C%93+%E5%98%89%E7%BE%A9%E5%B8%82%E6%9D%B1%E5%8D%80%E8%88%88%E4%B8%AD%E8%A1%976%E8%99%9F" target="_blank" rel="noopener">📍 導航</a> — 嘉義招牌白醋涼麵、涼圓！巷弄較窄，建議派 1 台車代表下車購買，其餘車輛可順路採買。</li>
+            <li><strong>順路補給</strong>：火雞肉飯／外食主食、飲料，並買齊今晚自煮食材、酒水與 2–3 大包衛生冰塊。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-header">
+          <span class="time">14:30 – 15:00</span>
+          <span class="step-title">🏡 抵達「里山喵居」Check-in ＆ 吃午餐</span>
+        </div>
+        <p class="step-desc">
+          抵達春不老社區包棟民宿！<a class="map-link" href="https://www.google.com/maps/dir/?api=1&destination=%E9%87%8C%E5%B1%B1%E5%96%B5%E5%B1%85+%E5%98%89%E7%BE%A9%E7%B8%A3%E4%B8%AD%E5%9F%94%E9%84%89%E7%BE%A9%E4%BB%81%E6%9D%91%E6%A8%B9%E9%A0%AD%E5%9F%941%E4%B9%8B123%E8%99%9F" target="_blank" rel="noopener">📍 導航到民宿</a> 大家在客廳舒服吃嘉義市區午餐、分配房間，把食材與飲料冰進大冰箱。
+        </p>
+      </div>
+
+      <div class="step">
+        <div class="step-header">
+          <span class="time">15:00 – 17:30</span>
+          <span class="step-title">🎉 全程留在民宿！大人小孩各取所好</span>
+        </div>
+        <div class="step-desc">
+          <ul>
+            <li><strong>小朋友放電區</strong>：120 吋大布幕放動畫電影、玩桌遊、露天浴池戲水（需大人陪同）。</li>
+            <li><strong>大人放空區</strong>：電動麻將開桌、KTV 歡唱、按摩椅放鬆、趁天亮在庭院拍 20 年好友大合照！</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="step highlight">
+        <div class="step-header">
+          <span class="time">17:30 – 19:30</span>
+          <span class="step-title">🍲 晚餐：民宿溫馨自煮 ＆ 韓式烤肉趴</span>
+        </div>
+        <div class="step-desc">
+          利用民宿天井電烤盤與電火鍋，大人小孩一起開吃，吃完還有<strong>洗碗機</strong>救星！
+          <div class="menu-box">
+            <strong>🍽️ 今晚專屬菜單：</strong>
+            <div class="menu-tags">
+              <span class="tag">🍲 香菇雞湯（大人小孩都愛）</span>
+              <span class="tag">🥓 韓式烤三層肉</span>
+              <span class="tag">🥬 韓式泡菜</span>
+              <span class="tag">🌭 烤香腸</span>
+              <span class="tag">🍚 市區外食主食（炒飯／麵等）</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step highlight">
+        <div class="step-header">
+          <span class="time">19:30 – 20:30</span>
+          <span class="step-title">🎂 重頭戲：11 月生日慶生儀式！</span>
+        </div>
+        <p class="step-desc">
+          趁小朋友精神還好時一起慶生！用 120 吋大布幕投影 20 年回憶照片 ➔ 熄燈端出蛋糕 ➔ 大合唱生日快樂歌＋許願！
+        </p>
+      </div>
+
+      <div class="step">
+        <div class="step-header">
+          <span class="time">20:30 – 深夜</span>
+          <span class="step-title">🍷 小朋友就寢 ➔ 大人專屬微醺夜聊</span>
+        </div>
+        <p class="step-desc">
+          孩子們入睡後，就是 8 位 20 年老友的深夜 KTV、小酌與聊心事時光（22:00 後請留意社區夜間音量規範）。
+        </p>
+      </div>
+    </div>
+
+    <!-- DAY 2 -->
+    <div class="section-title">
+      <span class="day-badge day2">DAY 2</span>
+      <span>11/29（日）睡到自然醒 ➔ 獨角仙農場 ➔ 美味午餐 ➔ 快樂賦歸</span>
+    </div>
+
+    <div class="timeline">
+      <div class="step day2">
+        <div class="step-header">
+          <span class="time">08:00 – 10:00</span>
+          <span class="step-title">☕ 睡到自然醒 ＆ 咖啡早餐時光</span>
+        </div>
+        <p class="step-desc">
+          使用民宿膠囊咖啡機現煮咖啡，搭配吐司、蛋、鮮奶、優酪乳與水果，悠閒開啟週日早晨。
+        </p>
+      </div>
+
+      <div class="step day2">
+        <div class="step-header">
+          <span class="time">10:00 – 11:00</span>
+          <span class="step-title">🧳 收拾行李 ＆ Check-out</span>
+        </div>
+        <p class="step-desc">
+          檢查兒童水壺、安撫物、充電線與冰箱物品是否收齊，垃圾依民宿規定分類。
+        </p>
+      </div>
+
+      <div class="step day2">
+        <div class="step-header">
+          <span class="time">11:15 – 12:45</span>
+          <span class="step-title">🐄 親子放電：獨角仙休閒農場</span>
+        </div>
+        <div class="step-desc">
+          <ul>
+            <li><strong>地址</strong>：嘉義縣中埔鄉石硦村 15 鄰 45 號（附設大型免費停車場｜📞 05-2030666）<a class="map-link" href="https://www.google.com/maps/dir/?api=1&destination=%E7%8D%A8%E8%A7%92%E4%BB%99%E4%BC%91%E9%96%92%E8%BE%B2%E5%A0%B4+%E5%98%89%E7%BE%A9%E7%B8%A3%E4%B8%AD%E5%9F%94%E9%84%89%E7%9F%B3%E7%A1%A6%E6%9D%9115%E9%84%B045%E8%99%9F" target="_blank" rel="noopener">📍 導航</a></li>
+            <li><strong>門票</strong>：全票 $150（可折抵園區消費 $100）、<strong>未滿 4 歲免費</strong></li>
+            <li><strong>亮點</strong>：超大綠地草原、滑草場、大型戲沙池、餵小牛喝奶＆餵馬，還有必吃的牧場鮮奶霜淇淋與鮮奶饅頭！</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="step day2">
+        <div class="step-header">
+          <span class="time">13:00 – 14:30</span>
+          <span class="step-title">🍽️ 午餐：嘉義 8 大 6 小（14 人）精選餐廳</span>
+        </div>
+        <div class="step-desc">
+          <ul>
+            <li><strong>東園軒園林餐廳</strong>（東區大雅路）<a class="map-link" href="https://www.google.com/maps/dir/?api=1&destination=%E6%9D%B1%E5%9C%92%E8%BB%92%E5%9C%92%E6%9E%97%E9%A4%90%E5%BB%B3+%E5%98%89%E7%BE%A9%E5%B8%82%E6%9D%B1%E5%8D%80" target="_blank" rel="noopener">📍 導航</a>：江南庭園可看魚散步，台菜／江浙菜／港點，專屬大停車場，<strong>親子首選</strong>！</li>
+            <li><strong>桃花源餐廳 嘉義店</strong>（東區大雅路）<a class="map-link" href="https://www.google.com/maps/dir/?api=1&destination=%E6%A1%83%E8%8A%B1%E6%BA%90%E9%A4%90%E5%BB%B3+%E5%98%89%E7%BE%A9%E5%BA%97" target="_blank" rel="noopener">📍 導航</a>：精緻江浙福州菜，有庭園大包廂可坐 14 人。</li>
+            <li><strong>金牌川菜料理</strong>（西區興達路）<a class="map-link" href="https://www.google.com/maps/dir/?api=1&destination=%E9%87%91%E7%89%8C%E5%B7%9D%E8%8F%9C%E6%96%99%E7%90%86+%E5%98%89%E7%BE%A9%E5%B8%82%E8%A5%BF%E5%8D%80%E8%88%88%E9%81%94%E8%B7%AF" target="_blank" rel="noopener">📍 導航</a> ／ <strong>蚵庄海產餐廳</strong>（西區仁愛路）<a class="map-link" href="https://www.google.com/maps/dir/?api=1&destination=%E8%9A%B5%E5%BA%84%E6%B5%B7%E7%94%A2%E9%A4%90%E5%BB%B3+%E5%98%89%E7%BE%A9%E5%B8%82%E8%A5%BF%E5%8D%80%E4%BB%81%E6%84%9B%E8%B7%AF" target="_blank" rel="noopener">📍 導航</a>：空間大好併桌，皆附專屬停車場。</li>
+            <li><strong>蔡大頭甕烤雞</strong> <a class="map-link" href="https://www.google.com/maps/dir/?api=1&destination=%E8%94%A1%E5%A4%A7%E9%A0%AD%E7%94%95%E7%83%A4%E9%9B%9E+%E5%98%89%E7%BE%A9%E7%B8%A3%E4%B8%AD%E5%9F%94%E9%84%89" target="_blank" rel="noopener">📍 導航</a> ／ <strong>竹香園甕缸雞</strong>（中埔交流道旁）<a class="map-link" href="https://www.google.com/maps/dir/?api=1&destination=%E7%AB%B9%E9%A6%99%E5%9C%92%E7%94%95%E7%BC%B8%E9%9B%9E+%E5%98%89%E7%BE%A9%E5%BA%97" target="_blank" rel="noopener">📍 導航</a>：手剝雞肉配雞油拌飯，吃完直接上國 3 最省時！</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="step day2">
+        <div class="step-header">
+          <span class="time">14:45 – 15:00</span>
+          <span class="step-title">👋 快樂道別，直接上國 3 回家！</span>
+        </div>
+        <p class="step-desc">
+          餐廳旁就是國道 3 號中埔交流道 <a class="map-link" href="https://www.google.com/maps/dir/?api=1&destination=%E5%9C%8B%E9%81%933%E8%99%9F%E4%B8%AD%E5%9F%94%E4%BA%A4%E6%B5%81%E9%81%93" target="_blank" rel="noopener">📍 導航</a>，吃飽喝足小朋友剛好在車上睡午覺，避開傍晚車潮平安返家。
+        </p>
+      </div>
+    </div>
+
+    <div class="note-card">
+      <h3>🎒 貼心行前小提醒</h3>
+      <ul>
+        <li><strong>衣物穿搭</strong>：11 月早晚溫差較大，建議幫小朋友採洋蔥式穿搭，並多帶 2 套換洗衣物。</li>
+        <li><strong>親子備品</strong>：健保卡（昆蟲館優待票用）、兒童水壺、慣用餐具、防蚊液、常備藥品與推車。</li>
+        <li><strong>民宿提醒</strong>：里山喵居門口約停 2 台車，第 3、4 台車請依房東指示停放於社區周邊；館內無常駐活體貓咪，不怕過敏喔！</li>
+      </ul>
+    </div>
+
+    <div class="footer">
+      🎂 祝壽星生日快樂！20 年的友誼，下一個 20 年也要繼續一起旅行 ❤️
+    </div>
+  </div>
+
+  <!-- 懸浮互動小歐老師 -->
+  <div id="orange-buddy-wrap">
+    <input type="checkbox" id="buddy-toggle" style="display:none" />
+    <div id="buddy-panel" role="dialog" aria-label="小歐老師行程小幫手">
+      <div class="buddy-panel-head">
+        <span>🍊 小歐老師・行程小幫手</span>
+        <label for="buddy-toggle" class="buddy-close" id="buddy-close" aria-label="關閉">✕</label>
+      </div>
+      <div id="buddy-reply">嗨嗨！我是小歐老師 🍊 點下面問題就能直接展開看重點喔！</div>
+      <div class="buddy-faqs">
+        <details class="buddy-faq">
+          <summary>🏠 民宿地址與設施</summary>
+          <div class="buddy-faq-ans">入住「里山喵居」（嘉義中埔義仁村樹頭埔 1 之 123 號），8 大 6 小共 14 人！有 KTV、電動麻將、120 吋投影、電烤盤、電火鍋跟洗碗機。</div>
+        </details>
+        <details class="buddy-faq">
+          <summary>🦋 Day 1（11/28 週六）行程</summary>
+          <div class="buddy-faq-ans">9:00–9:30 出發 ➔ 11:00 新嘉大昆蟲館 ➔ 12:30 買黃記涼麵涼圓 ➔ 14:30 進民宿放空玩設施！</div>
+        </details>
+        <details class="buddy-faq">
+          <summary>🍲 Day 1 晚餐吃什麼？</summary>
+          <div class="buddy-faq-ans">自煮香菇雞湯＋韓式烤三層肉＋韓式泡菜＋烤香腸＋市區外食主食！19:30 用 120 吋大布幕投影慶生！</div>
+        </details>
+        <details class="buddy-faq">
+          <summary>🐄 Day 2（11/29 週日）行程</summary>
+          <div class="buddy-faq-ans">睡到自然醒、11:00 退房 ➔ 11:15 獨角仙休閒農場（大草皮、滑草、餵牛馬）➔ 13:00 嘉義 14 人精選午餐 ➔ 14:45 上國 3 回家！</div>
+        </details>
+        <details class="buddy-faq">
+          <summary>🎒 行前必帶與提醒</summary>
+          <div class="buddy-faq-ans">帶小朋友健保卡（昆蟲館優待票用）、換洗衣物 2 套、水壺與防蚊液，11 月早晚溫差大記得洋蔥式穿搭！</div>
+        </details>
+      </div>
+      <div class="buddy-input-row" id="buddy-input-row">
+        <input id="buddy-input" type="text" placeholder="輸入關鍵字（例如：黃記、門票）" />
+        <button id="buddy-send">問我</button>
+      </div>
+    </div>
+
+    <label for="buddy-toggle" id="buddy-trigger" aria-label="點我問小歐老師行程">
+      <span class="buddy-hint">點我問行程 🍊</span>
+      <svg id="buddy-svg" viewBox="0 0 240 340" xmlns="http://www.w3.org/2000/svg">
+        <defs><clipPath id="web-eyeclip"><ellipse rx="12" ry="14"/></clipPath></defs>
+        <ellipse cx="120" cy="326" rx="56" ry="7" fill="rgba(0,0,0,.15)"/>
+        <g data-part="bob">
+          <ellipse cx="101" cy="313" rx="16" ry="9" fill="#ffaa6b" stroke="#181210" stroke-width="3.6"/>
+          <ellipse cx="139" cy="313" rx="16" ry="9" fill="#ffaa6b" stroke="#181210" stroke-width="3.6"/>
+          <g>
+            <path d="M84 192 Q66 214 68 234" stroke="#181210" stroke-width="23" stroke-linecap="round" fill="none"/>
+            <path d="M84 192 Q66 214 68 234" stroke="#ffffff" stroke-width="16" stroke-linecap="round" fill="none"/>
+            <circle cx="68" cy="240" r="9.5" fill="#ffaa6b" stroke="#181210" stroke-width="3.5"/>
+          </g>
+          <path d="M84 238 L156 238 L158 298 Q158 304 148 304 L129 304 Q124 304 124 296 L123 272 Q120 268 117 272 L116 296 Q116 304 111 304 L92 304 Q82 304 82 298 Z" fill="#ff7700" stroke="#181210" stroke-width="3.8" stroke-linejoin="round"/>
+          <path d="M84 246 L156 246" stroke="#181210" stroke-width="3" fill="none"/>
+          <path d="M84 186 Q78 214 83 238 L157 238 Q162 214 156 186 Q120 194 84 186Z" fill="#ffffff" stroke="#181210" stroke-width="3.8" stroke-linejoin="round"/>
+          <path d="M113 190 L113 238 M127 190 L127 238" stroke="#181210" stroke-width="2.4" fill="none"/>
+          <circle cx="120" cy="199" r="2.7" fill="#181210"/><circle cx="120" cy="210" r="2.7" fill="#181210"/><circle cx="120" cy="221" r="2.7" fill="#181210"/><circle cx="120" cy="232" r="2.7" fill="#181210"/>
+          <g stroke="#181210" stroke-width="3" stroke-linejoin="round">
+            <path d="M120 188 L104 180 L106 196 Z" fill="#e02b19"/>
+            <path d="M120 188 L136 180 L134 196 Z" fill="#e02b19"/>
+            <circle cx="120" cy="188" r="4.5" fill="#e02b19"/>
+          </g>
+          <g>
+            <path d="M156 192 Q174 214 172 234" stroke="#181210" stroke-width="23" stroke-linecap="round" fill="none"/>
+            <path d="M156 192 Q174 214 172 234" stroke="#ffffff" stroke-width="16" stroke-linecap="round" fill="none"/>
+            <circle cx="172" cy="240" r="9.5" fill="#ffaa6b" stroke="#181210" stroke-width="3.5"/>
+          </g>
+          <g>
+            <g data-part="tuft">
+              <path d="M118 36 C124 22 142 14 156 20 C150 26 151 30 155 32 C148 40 132 44 118 36Z" fill="#119222" stroke="#181210" stroke-width="3.2" stroke-linejoin="round"/>
+              <path d="M121 35 Q136 28 148 26" stroke="#181210" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <path d="M113 50 L110 34 Q117 29 124 33 L125 50 Z" fill="#7c4b1e" stroke="#181210" stroke-width="3.4" stroke-linejoin="round"/>
+            </g>
+            <path d="M120 46 C125 46 128 51 132 53 C164 59 188 86 188 122 C188 162 158 186 120 186 C82 186 52 162 52 122 C52 86 76 59 108 53 C112 51 115 46 120 46Z" fill="#ffaa6b" stroke="#181210" stroke-width="4" stroke-linejoin="round"/>
+            <ellipse opacity=".45" cx="74" cy="144" rx="11" ry="6" transform="rotate(-12 74 144)" fill="#f06818"/>
+            <ellipse opacity=".45" cx="166" cy="144" rx="11" ry="6" transform="rotate(12 166 144)" fill="#f06818"/>
+            <g transform="translate(94 118)">
+              <g data-part="blink"><ellipse rx="12" ry="14" fill="#fff" stroke="#181210" stroke-width="3"/><g clip-path="url(#web-eyeclip)"><ellipse rx="8.5" ry="11" fill="#181210"/><circle cx="-3" cy="-4.5" r="3.2" fill="#fff"/></g></g>
+              <path data-when="happy" d="M-12 4 Q0 -13 12 4" stroke="#181210" stroke-width="4.4" fill="none" stroke-linecap="round"/>
+            </g>
+            <g transform="translate(146 118)">
+              <g data-part="blink"><ellipse rx="12" ry="14" fill="#fff" stroke="#181210" stroke-width="3"/><g clip-path="url(#web-eyeclip)"><ellipse rx="8.5" ry="11" fill="#181210"/><circle cx="-3" cy="-4.5" r="3.2" fill="#fff"/></g></g>
+              <path data-when="happy" d="M-12 4 Q0 -13 12 4" stroke="#181210" stroke-width="4.4" fill="none" stroke-linecap="round"/>
+            </g>
+            <path data-when="normal" d="M106 150 Q120 163 134 150" stroke="#181210" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <g data-when="happy"><path d="M97 146 Q120 151 143 146 Q140 172 120 172 Q100 172 97 146Z" fill="#181210"/><ellipse cx="120" cy="164" rx="13" ry="7.5" fill="#e02b19"/></g>
+          </g>
+          <g data-when="happy" fill="#ffd54d" stroke="#181210" stroke-width="1.5">
+            <path d="M198 62 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z"/>
+            <path d="M42 70 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2z"/>
+          </g>
+        </g>
+      </svg>
+    </label>
+  </div>
+
+  <script>
+    (function () {
+      const inputRow = document.getElementById('buddy-input-row');
+      if (inputRow) inputRow.classList.add('js-ready');
+      const toggle = document.getElementById('buddy-toggle');
+      const panel = document.getElementById('buddy-panel');
+      const trigger = document.getElementById('buddy-trigger');
+      const closeBtn = document.getElementById('buddy-close');
+      const reply = document.getElementById('buddy-reply');
+      const svg = document.getElementById('buddy-svg');
+      const input = document.getElementById('buddy-input');
+      const send = document.getElementById('buddy-send');
+
+      const ANSWERS = [
+        { keys: ['民宿', '里山', '地址', '設施', '停車', '幾人'], text: '🏠 入住「里山喵居」（嘉義中埔樹頭埔 1 之 123 號），8 大 6 小共 14 人！有 KTV、電動麻將、120 吋投影、電烤盤跟洗碗機喔！', target: '.info-grid' },
+        { keys: ['day1', 'day 1', '第一天', '週六', '昆蟲', '黃記', '涼麵'], text: '🦋 11/28（六）9:00–9:30 出發 ➔ 11:00 新嘉大昆蟲館 ➔ 12:30 買黃記涼麵涼圓 ➔ 14:30 進民宿放空玩設施！', target: '.timeline' },
+        { keys: ['晚餐', '菜單', '雞湯', '三層肉', '泡菜', '香腸', '慶生'], text: '🍲 晚餐自煮香菇雞湯＋韓式烤三層肉＋韓式泡菜＋烤香腸＋市區外食主食！19:30 用 120 吋大布幕投影慶生！', target: '.step.highlight' },
+        { keys: ['day2', 'day 2', '第二天', '週日', '獨角仙', '農場', '餐廳', '午餐'], text: '🐄 11/29（日）睡到自然醒、11:00 退房 ➔ 獨角仙休閒農場放電 ➔ 13:00 吃嘉義 14 人精選合菜 ➔ 上國 3 回家！', target: '.section-title:nth-of-type(2)' },
+        { keys: ['提醒', '帶什麼', '必帶', '健保卡', '衣服'], text: '🎒 記得帶小朋友健保卡（昆蟲館優待票用）、換洗衣物 2 套、水壺與防蚊液，11 月早晚溫差大要洋蔥式穿搭！', target: '.note-card' }
+      ];
+
+      function smileBriefly() {
+        svg.classList.add('is-happy');
+        setTimeout(() => svg.classList.remove('is-happy'), 1800);
+      }
+
+      function answerQuery(q) {
+        const text = (q || '').trim().toLowerCase();
+        if (!text) return;
+        smileBriefly();
+        const found = ANSWERS.find(a => a.keys.some(k => text.includes(k)));
+        if (found) {
+          reply.textContent = found.text;
+          const el = document.querySelector(found.target);
+          if (el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            el.classList.add('flash');
+            setTimeout(() => el.classList.remove('flash'), 1400);
+          }
+          return;
+        }
+        // 直接搜尋頁面卡片文字
+        const cards = [...document.querySelectorAll('.step, .info-card, .note-card')];
+        const hit = cards.find(c => c.textContent.toLowerCase().includes(text));
+        if (hit) {
+          reply.textContent = '🔍 找到相關行程囉！已經幫你捲動到該區段～';
+          hit.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          hit.classList.add('flash');
+          setTimeout(() => hit.classList.remove('flash'), 1400);
+        } else {
+          reply.textContent = '🤔 沒找到這個關鍵字，試試點上面的快捷按鈕，或搜尋「昆蟲館」、「黃記」、「獨角仙」、「香菇雞湯」喔！';
+        }
+      }
+
+      trigger.addEventListener('click', () => {
+        smileBriefly();
+      });
+      document.querySelectorAll('.buddy-btn').forEach(btn => {
+        btn.addEventListener('click', () => answerQuery(btn.dataset.q));
+      });
+      send.addEventListener('click', () => { answerQuery(input.value); input.value = ''; });
+      input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { answerQuery(input.value); input.value = ''; } });
+    })();
+  </script>
+</body>
+</html>
